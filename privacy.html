@@ -90,7 +90,7 @@
     <li><strong>Pictures</strong>, only when the text does not settle the verdict, or when a page whose pictures decided its verdict shows new large pictures. At most eight per check: the largest pictures and video preview images on the page, and the page's own preview image (<code>og:image</code>) if there is room. Each is shrunk to at most 512 pixels on its longer side and sent as a JPEG. Pictures smaller than 150 pixels on their shorter side, and vector drawings (SVG), are not sent. The picture's address is not sent with it.</li>
   </ul>
   <p>Each request also carries the API key and the fixed questions Page Guard asks the model. Like any server, Liquid AI sees your IP address and the time of each request.</p>
-  <p>A page is checked when you open it, when its address changes inside the page, and when a lot of new content appears on it (at most two extra checks per address). A page allowed in the last hour, or blocked in the last 30 days, is not sent again when you reopen it. A picture scored in the last 30 days on the same website is not sent again. When Liquid AI is slow or does not answer, Page Guard may send the same request again, and uses the first answer that arrives. Page Guard sends at most 3,000 requests a day, and at most 200 an hour for any one site.</p>
+  <p>A page is checked when you open it, when its address changes inside the page, and when a lot of new content appears on it (at most two extra checks per address). A page allowed in the last hour, or blocked in the last 30 days, is not sent again when you reopen it. A picture scored in the last 30 days on the same website is not sent again. When Liquid AI is slow or does not answer, Page Guard may send the same request again, and uses the first answer that arrives.</p>
 
   <h2 id="never-sent">What is never sent</h2>
   <ul>
@@ -127,14 +127,13 @@
       <tr><td>The API key and the time you agreed, if you set Page Guard up yourself.</td><td>Until you turn Page Guard off or remove it.</td></tr>
       <tr><td>Verdicts for pages (allow or block, the reason and the score).</td><td>An allow for one hour, a block for 30 days. At most 4,000 entries.</td></tr>
       <tr><td>Scores for pictures.</td><td>30 days.</td></tr>
-      <tr><td>The number of requests made today, and for the most recent hour in which a request was made, the number per site (this names sites).</td><td>Replaced as new requests are counted.</td></tr>
       <tr><td>A storage version number.</td><td>Until you remove Page Guard.</td></tr>
       <tr><td>Details for the block page (the blocked address, the reason and the score), for the last 50 blocks.</td><td>In memory only. Deleted when Chrome quits.</td></tr>
       <tr><td>Timing notes for the last 80 requests (time of day, text or picture, how long, how it ended). They name no site.</td><td>In memory only. Deleted when Chrome quits.</td></tr>
     </tbody>
   </table>
   <p>A verdict or picture score is no longer used once it expires. It stays on disk until the next time Page Guard saves a verdict or score, or until you remove Page Guard.</p>
-  <p>Turning Page Guard off deletes the API key and your agreement, and stops all checking. It does not delete what is already kept: verdicts and picture scores stay on disk until Page Guard next saves one (expired ones are not used), the request counts until Page Guard next checks a page, and what is kept in memory only until Chrome quits. Removing Page Guard deletes all of it. A check that was already running when Page Guard was turned off can still save its result.</p>
+  <p>Turning Page Guard off deletes the API key and your agreement, and stops all checking. It does not delete what is already kept: verdicts and picture scores stay on disk until Page Guard next saves one (expired ones are not used), and what is kept in memory only until Chrome quits. Removing Page Guard deletes all of it. A check that was already running when Page Guard was turned off can still save its result.</p>
   <p>If an administrator's policy later supplies its own key, the settings page becomes read-only, and a key you entered there earlier stays stored, unused. It is deleted when the policy key is removed and you then press "Turn off Page Guard", or when Page Guard is removed.</p>
   <p>Verdicts and scores are stored under a one-way hash (SHA-256) of the address, not the address itself, so the store is not a readable list of the pages you visited. Someone with access to your Chrome profile who already has an address in mind could still test whether it is there.</p>
   <p>If an administrator installed Page Guard, the API key and the list of extra trusted sites come from the administrator's policy. Chrome keeps policy settings, and anyone who can use the computer may be able to read them.</p>
@@ -146,8 +145,7 @@
   <p>Page Guard runs in private windows only if "Allow in Incognito" is switched on for it in <code>chrome://extensions</code>. An administrator's install policy does not switch this on. In a private window:</p>
   <ul>
     <li>The same data is sent to Liquid AI as in a regular window.</li>
-    <li>Verdicts, picture scores, per-site counts and block details are kept apart from those of regular windows, in memory only. They are deleted when Chrome quits, not when the private window closes.</li>
-    <li>The one thing written to disk is the day's total number of requests, which names no site.</li>
+    <li>Verdicts, picture scores and block details are kept apart from those of regular windows, in memory only. They are deleted when Chrome quits, not when the private window closes. Nothing about a private window is written to disk.</li>
     <li>Nothing is deleted from history, because private windows keep none.</li>
   </ul>
 
