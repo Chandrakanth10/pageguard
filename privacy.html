@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="What the Page Guard Chrome extension sends to Liquid AI, what it keeps on your device, and how to stop it.">
+<title>Page Guard privacy policy</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f7f7f5;
+    --fg: #1c1c1a;
+    --muted: #5f5f5a;
+    --line: #d4d4cf;
+    --code-bg: #ebebe7;
+    --accent: #2f5fd0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171716;
+      --fg: #ecece8;
+      --muted: #a3a39d;
+      --line: #3a3a37;
+      --code-bg: #262624;
+      --accent: #8fb0ff;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    padding: 40px 16px 64px;
+    background: var(--bg);
+    color: var(--fg);
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 680px; margin: 0 auto; }
+  h1 { font-size: 30px; line-height: 1.25; margin: 0 0 12px; }
+  h2 { font-size: 21px; line-height: 1.3; margin: 40px 0 10px; }
+  p, ul { margin: 0 0 14px; }
+  ul { padding-left: 22px; }
+  li { margin: 0 0 8px; }
+  a { color: var(--accent); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  code {
+    font: 0.9em ui-monospace, Menlo, Consolas, monospace;
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 4px;
+    overflow-wrap: anywhere;
+  }
+  .meta { color: var(--muted); margin: 0 0 24px; }
+  .meta p { margin: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 0 0 14px; font-size: 16px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
+  th { font-weight: 600; }
+  td:first-child { width: 58%; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Page Guard privacy policy</h1>
+  <div class="meta">
+    <p>Effective date: 21 November 2026</p>
+    <p>Contact: chandrakanthpuligundla@gmail.com</p>
+  </div>
+  <p>Page Guard is a Chrome extension that checks the web pages you open and blocks the ones it judges to be adult content. To check a page, it sends parts of the page to Liquid AI, whose model scores how likely the page is to be adult content. This policy says what is sent, to whom and why, what is kept on your device, and how to stop it.</p>
+
+  <h2 id="in-short">In short</h2>
+  <ul>
+    <li>Page Guard checks no page and sends nothing until it has a Liquid AI API key and someone has agreed to this data use. The agreement must come from whoever supplied the key: you, on its settings page, for a key you entered; the administrator's policy, for a key the administrator set. Until then, pages are shown unchecked. A copy an administrator installed by policy blocks pages instead (except local addresses and trusted sites) until it is set up, and still sends, stores and deletes nothing.</li>
+    <li>When it is on, it sends the address path, title, description and visible text of the pages you open to Liquid AI, and, when the text does not settle it, their larger pictures. It sends nothing to anyone else.</li>
+    <li>Liquid AI's terms allow it to keep what it receives and to use it to improve its models.</li>
+    <li>Page Guard's developer runs no server and receives no data from the extension. There are no ads, no analytics and no tracking.</li>
+    <li>When Page Guard blocks a page, it deletes that page's address from your browser history.</li>
+    <li>Some sites are never checked: a short list of trusted sites, local addresses, and anything that is not an http or https page.</li>
+  </ul>
+
+  <h2 id="recipients">Who receives data</h2>
+  <p><strong>Liquid AI, Inc.</strong> is the only recipient. Page Guard sends its requests to <code>https://api.liquid.ai</code>, always over HTTPS, with the data in the body of the request.</p>
+  <p>To score a picture, Page Guard downloads it again from the site that serves it, without your cookies. That site sees a request from your browser that may show it comes from a browser extension. Nothing else goes to that site.</p>
+
+  <h2 id="sent">What is sent to Liquid AI, and why</h2>
+  <p>Page Guard sends data for one reason: to get a score for how likely a page or picture is to be adult content, so it can decide whether to block the page. For each page that needs a check it sends:</p>
+  <ul>
+    <li><strong>The address</strong>, cut down: the site and the path, without the query (the part after <code>?</code>) or the fragment (the part after <code>#</code>). Path parts that look like codes or tokens, such as those in share links or reset links, are replaced with <code>:id</code>. At most 300 characters. This masking is a best effort: a secret that looks like an ordinary word is sent as it is.</li>
+    <li><strong>The title</strong> (up to 300 characters) and <strong>the description</strong> the page gives in its <code>description</code> or <code>og:description</code> tag (up to 500 characters).</li>
+    <li><strong>The visible text</strong>: up to 9,000 characters (about 1,500 words) of the text the page shows. Text the page hides, scripts, and the contents of frames inside the page are not read. This can include personal information the page shows you, such as a name, an email address, or the text of emails, messages and posts.</li>
+    <li><strong>Pictures</strong>, only when the text does not settle the verdict, or when a page whose pictures decided its verdict shows new large pictures. At most eight per check: the largest pictures and video preview images on the page, and the page's own preview image (<code>og:image</code>) if there is room. Each is shrunk to at most 512 pixels on its longer side and sent as a JPEG. Pictures smaller than 150 pixels on their shorter side, and vector drawings (SVG), are not sent. The picture's address is not sent with it.</li>
+  </ul>
+  <p>Each request also carries the API key and the fixed questions Page Guard asks the model. Like any server, Liquid AI sees your IP address and the time of each request.</p>
+  <p>A page is checked when you open it, when its address changes inside the page, and when a lot of new content appears on it (at most two extra checks per address). A page allowed in the last hour, or blocked in the last 30 days, is not sent again when you reopen it. A picture scored in the last 30 days on the same website is not sent again. When Liquid AI is slow or does not answer, Page Guard may send the same request again, and uses the first answer that arrives. Page Guard sends at most 3,000 requests a day, and at most 200 an hour for any one site.</p>
+
+  <h2 id="never-sent">What is never sent</h2>
+  <ul>
+    <li>Anything at all while Page Guard is not on.</li>
+    <li>Text you type, and the contents of form fields, text boxes and editable areas.</li>
+    <li>Passwords and cookies.</li>
+    <li>The query or fragment of an address.</li>
+    <li>The body text of sign-in, sign-up, verification, checkout, payment, billing and order pages, and of any page that shows a password field, a card-number, street-address or one-time-code field, or a payment company's card frame. For these pages Page Guard sends only the site address (no path), the title, the description and the pictures.</li>
+    <li>Anything from a trusted site. Trusted sites are a built-in list (Google Mail, Docs, Drive, Calendar, Accounts and Photos, and WhatsApp Web) plus any sites an administrator adds by policy. A trusted site includes its subdomains. Pictures hosted on trusted sites are never downloaded. The settings page lists the trusted sites.</li>
+    <li>Anything from a local address: this computer, and names and addresses on a home or private network (for example <code>localhost</code>, names without a dot, names ending in <code>.local</code>, <code>.lan</code>, <code>.internal</code>, <code>.home.arpa</code> or <code>.ts.net</code>, and private IP addresses).</li>
+    <li>Pages that are not http or https pages, such as Chrome's own pages and files on your computer.</li>
+    <li>A page that labels itself as adult content (with a <code>rating</code> meta tag) is blocked without being sent.</li>
+    <li>Your saved browsing history (the list in <code>chrome://history</code>), your bookmarks and your other tabs: Page Guard never reads them. The address and title of each page you open are sent, as described above.</li>
+  </ul>
+
+  <h2 id="liquid-ai">What Liquid AI does with the data</h2>
+  <p>Liquid AI handles what it receives under its own terms, which Page Guard cannot change. Liquid AI's terms allow it to keep what it receives and to use it to improve its models. Which terms apply depends on the Liquid AI account the API key belongs to: yours, if you entered your own key, or the administrator's, if Page Guard was set up for you.</p>
+  <p>On 21 November 2026, Liquid AI's published documents said:</p>
+  <ul>
+    <li>For its standard API endpoints: "Liquid may save prompts and outputs and use them to improve our models and services." (<a href="https://docs.liquid.ai/api/guides/your-data">Your data</a>)</li>
+    <li>Its Terms of Service (last updated 30 September 2026) give Liquid AI a licence "to use Your Content to develop and improve Liquid AI's models, products, and services, including through training, fine-tuning, evaluation, and testing", and say it "may retain Your Content and Usage Data as reasonably necessary to provide, secure, and improve the Services". No retention period is given. (<a href="https://www.liquid.ai/terms-conditions">Terms of Service</a>)</li>
+    <li>Its services "are hosted and operated in the United States", and data may be transferred to other countries. (<a href="https://www.liquid.ai/privacy-policy">Privacy Policy</a>)</li>
+    <li>Liquid AI offers zero data retention to enterprise customers on request. (<a href="https://www.liquid.ai/api">Liquid AI API</a>)</li>
+  </ul>
+  <p>Read Liquid AI's own documents for the current terms. To ask Liquid AI about data it holds, use the contact details in its privacy policy.</p>
+
+  <h2 id="on-device">What is kept on your device</h2>
+  <p>Page Guard keeps the following in Chrome's storage for the extension, on this device only. None of it is synced to your Google account.</p>
+  <table>
+    <thead>
+      <tr><th scope="col">What</th><th scope="col">How long</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>The API key and the time you agreed, if you set Page Guard up yourself.</td><td>Until you turn Page Guard off or remove it.</td></tr>
+      <tr><td>Verdicts for pages (allow or block, the reason and the score).</td><td>An allow for one hour, a block for 30 days. At most 4,000 entries.</td></tr>
+      <tr><td>Scores for pictures.</td><td>30 days.</td></tr>
+      <tr><td>The number of requests made today, and for the most recent hour in which a request was made, the number per site (this names sites).</td><td>Replaced as new requests are counted.</td></tr>
+      <tr><td>A storage version number.</td><td>Until you remove Page Guard.</td></tr>
+      <tr><td>Details for the block page (the blocked address, the reason and the score), for the last 50 blocks.</td><td>In memory only. Deleted when Chrome quits.</td></tr>
+      <tr><td>Timing notes for the last 80 requests (time of day, text or picture, how long, how it ended). They name no site.</td><td>In memory only. Deleted when Chrome quits.</td></tr>
+    </tbody>
+  </table>
+  <p>A verdict or picture score is no longer used once it expires. It stays on disk until the next time Page Guard saves a verdict or score, or until you remove Page Guard.</p>
+  <p>Turning Page Guard off deletes the API key and your agreement, and stops all checking. It does not delete what is already kept: verdicts and picture scores stay on disk until Page Guard next saves one (expired ones are not used), the request counts until Page Guard next checks a page, and what is kept in memory only until Chrome quits. Removing Page Guard deletes all of it. A check that was already running when Page Guard was turned off can still save its result.</p>
+  <p>If an administrator's policy later supplies its own key, the settings page becomes read-only, and a key you entered there earlier stays stored, unused. It is deleted when the policy key is removed and you then press "Turn off Page Guard", or when Page Guard is removed.</p>
+  <p>Verdicts and scores are stored under a one-way hash (SHA-256) of the address, not the address itself, so the store is not a readable list of the pages you visited. Someone with access to your Chrome profile who already has an address in mind could still test whether it is there.</p>
+  <p>If an administrator installed Page Guard, the API key and the list of extra trusted sites come from the administrator's policy. Chrome keeps policy settings, and anyone who can use the computer may be able to read them.</p>
+
+  <h2 id="history">Browsing history</h2>
+  <p>Page Guard asks for permission to change your browsing history, and uses it for one thing. When it blocks a page in a regular window, it deletes that page's address from your history, and the entry for its own block page. Each deletion removes every visit to that exact address. It deletes nothing else, and it never reads your history. If Chrome sync is on, the deletion can reach your other signed-in devices too. Turning Page Guard off or removing it does not bring back what it deleted.</p>
+
+  <h2 id="private-windows">Private (Incognito) windows</h2>
+  <p>Page Guard runs in private windows only if "Allow in Incognito" is switched on for it in <code>chrome://extensions</code>. An administrator's install policy does not switch this on. In a private window:</p>
+  <ul>
+    <li>The same data is sent to Liquid AI as in a regular window.</li>
+    <li>Verdicts, picture scores, per-site counts and block details are kept apart from those of regular windows, in memory only. They are deleted when Chrome quits, not when the private window closes.</li>
+    <li>The one thing written to disk is the day's total number of requests, which names no site.</li>
+    <li>Nothing is deleted from history, because private windows keep none.</li>
+  </ul>
+
+  <h2 id="stop">Turning Page Guard off, and removing it</h2>
+  <ul>
+    <li><strong>Turn it off</strong>: click Page Guard's toolbar icon to open its settings page, and click "Turn off Page Guard". This deletes the API key and your agreement, and Page Guard stops checking pages and sending data at once. Pages are then shown unchecked, or blocked if an administrator installed Page Guard by policy. What is already kept stays on the device, as described above, until it is replaced or you remove Page Guard.</li>
+    <li><strong>Remove it</strong>: in <code>chrome://extensions</code>, remove Page Guard. Chrome then deletes everything Page Guard kept on this device.</li>
+    <li>What is kept in memory only is deleted when Chrome quits.</li>
+    <li>Neither step deletes what Liquid AI already received. That is held under Liquid AI's terms (see above).</li>
+    <li>If an administrator installed Page Guard by policy, it cannot be removed from Chrome. When the policy also gives it a key, its settings page is read-only and it cannot be turned off there. Ask the administrator.</li>
+  </ul>
+
+  <h2 id="limited-use">Limited Use</h2>
+  <p>The use of information received from Google APIs will adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
+  <p>For Page Guard this means: Page Guard uses the data it handles only to decide whether to block a page, and sends it only to Liquid AI, for that purpose. It is not sold, not used or passed on for advertising, and not used to decide creditworthiness or for lending. Page Guard's developer does not receive it or read it.</p>
+
+  <h2 id="changes">Changes to this policy</h2>
+  <p>If a version of Page Guard handles data differently, this policy will be updated, with a new effective date, before that version is released.</p>
+
+  <h2 id="contact">Contact</h2>
+  <p>Questions about this policy: chandrakanthpuligundla@gmail.com</p>
+</main>
+</body>
+</html>
